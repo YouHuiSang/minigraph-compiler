@@ -1,0 +1,5 @@
+GRAPH_BEGIN  "T"
+VERTEX       0  "A"
+VERTEX       1  "B"
+EDGE         1  0  9      ; B -- A
+GRAPH_END    2  1

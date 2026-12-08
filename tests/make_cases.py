@@ -128,6 +128,9 @@ s = g("A, B", "A -- B WEIGHT 0000002147483648;")
 case("err_sem_weight_just_over.mg", s, f"{pos(s, '000000')}: error[SEM006]: {RANGE}")
 s = g("A, B", "A -- B WEIGHT " + "9" * 6000 + ";")
 case("err_sem_weight_huge.mg", s, f"{pos(s, '999')}: error[SEM006]: {RANGE}")
+s = g("A, B", "A -- B WEIGHT 99999999999;", "A -- B;")  # rule 8: SEM006 edge still counts
+case("err_sem_range_still_duplicate.mg", s,
+     f"{pos(s, '999')}: error[SEM006]: {RANGE}", dup(s, "A -- B", "A -- B", 2))
 s = g("A", "Z -- Z;")
 case("err_sem_undeclared_loop.mg", s,
      f"{pos(s, 'Z')}: error[SEM002]: undeclared vertex 'Z'",

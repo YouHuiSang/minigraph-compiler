@@ -1,0 +1,5 @@
+# Test inputs contain deliberate bytes (CRLF, BOM, invalid UTF-8, NUL): keep them byte for byte.
+tests/cases/* -text
+tests/golden/* -text
+# run.sh must keep LF line endings, or bash on Linux fails with "bash\r: No such file".
+*.sh text eol=lf

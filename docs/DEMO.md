@@ -26,4 +26,5 @@ Open before your turn: a terminal in the repo, the GitHub page, and the `docs/` 
 : > empty.src;                          ./run.sh --phase ir empty.src;   echo $?   # 2
 head -c 64 /dev/urandom > garbage.src;  ./run.sh --phase ir garbage.src; echo $?   # 2
 python3 -m unittest discover -s tests
+python3 tests/fuzz.py                                      # 24,000 inputs: 0 internal errors
 ```

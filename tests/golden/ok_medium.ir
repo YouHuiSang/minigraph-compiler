@@ -1,0 +1,17 @@
+GRAPH_BEGIN  "city_map"
+VERTEX       0  "Seoul"
+VERTEX       1  "Busan"
+VERTEX       2  "gwangju"
+VERTEX       3  "_depot"
+VERTEX       4  "node_2"
+VERTEX       5  "DIRECTED"
+VERTEX       6  "graph"
+VERTEX       7  "GRAPHX"
+VERTEX       8  "WEIGHTS"
+EDGE         0  1  325      ; Seoul -- Busan
+EDGE         2  0  268      ; gwangju -- Seoul
+EDGE         3  4  0      ; _depot -- node_2
+EDGE         4  1  7      ; node_2 -- Busan
+EDGE         5  6  1      ; DIRECTED -- graph  (default weight)
+EDGE         7  8  2147483647      ; GRAPHX -- WEIGHTS
+GRAPH_END    9  6

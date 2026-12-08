@@ -44,8 +44,22 @@ Only the requested phases run; for example, `sema` runs lex → parse → sema. 
 python3 -m unittest discover -s tests
 ```
 
-- `tests/golden/`: the example from spec section 3 and its exact expected output for every phase.
-- `tests/cases/`: one file per scenario. The last lines (`# expect: ok`, or `# expect: L:C: error[CODE]: message`) are checked exactly through `./run.sh`.
+The full run takes about 10 seconds.
+
+- `tests/golden/`: expected outputs written by hand from the spec (never copied from the compiler). This covers the spec section 3 example for every phase, plus selected outputs of `tests/cases/ok_*.mg`.
+- `tests/cases/`: one file per scenario. The last lines (`# expect: ok`, or `# expect: L:C: error[CODE]: message`) are checked exactly through `./run.sh`, for all four `--phase` values. To regenerate: `python3 tests/make_cases.py tests/cases`.
+- `tests/fuzz.py`: a grammar-based mutation fuzzer. `python3 tests/fuzz.py` runs 24,000 inputs with a fixed seed and fails if any input gives exit code 1. The unit tests run a short version of it.
+
+Some test files contain deliberate bytes (CRLF, BOM, invalid UTF-8, NUL). `.gitattributes` keeps git from changing them. **Do not open and save them in an editor.** If they get damaged, regenerate them with `make_cases.py`.
+
+## Git notes (Windows)
+
+Git on Windows does not record that `run.sh` is executable. Run this once before committing, or `./run.sh` fails with "Permission denied" on Linux and macOS:
+
+```
+git update-index --chmod=+x run.sh
+git ls-files -s run.sh        # must start with 100755
+```
 
 ## Language
 
@@ -103,5 +117,5 @@ minigraph/
   compiler.py          decode_source (BOM, LEX002), run_phase
   __main__.py          CLI, exit codes
 docs/  errors.md  AI_USAGE.md  DEMO.md
-tests/ test_compiler.py  make_cases.py (regenerates cases/)  golden/  cases/
+tests/ test_compiler.py  make_cases.py (regenerates cases/)  fuzz.py  golden/  cases/
 ```

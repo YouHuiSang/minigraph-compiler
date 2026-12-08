@@ -15,9 +15,10 @@ from .errors import CompileError
 
 def main(argv: list[str] | None = None) -> int:
     # The parse tree (├──) and messages ('서') are not ASCII: never depend on the terminal locale.
+    # backslashreplace: a file name that is not valid UTF-8 (\udcff) is printed, not a crash.
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
 
     ap = argparse.ArgumentParser(prog="run.sh", description="MiniGraph compiler")
     ap.add_argument("--phase", choices=PHASES, required=True)
