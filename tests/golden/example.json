@@ -1,0 +1,33 @@
+{
+  "graph": "G",
+  "vertices": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "edges": [
+    {
+      "u": 0,
+      "v": 1,
+      "weight": 3
+    },
+    {
+      "u": 0,
+      "v": 2,
+      "weight": 2
+    },
+    {
+      "u": 1,
+      "v": 3,
+      "weight": 5
+    },
+    {
+      "u": 2,
+      "v": 3,
+      "weight": 1
+    }
+  ],
+  "vertex_count": 4,
+  "edge_count": 4
+}

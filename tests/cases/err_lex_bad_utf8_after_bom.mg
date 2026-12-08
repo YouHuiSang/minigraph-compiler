@@ -1,0 +1,2 @@
+ï»¿GRAPH G {
+  VERTICES { Aé; }

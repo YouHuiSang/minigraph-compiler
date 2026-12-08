@@ -1,0 +1,5 @@
+GRAPH T {
+	VERTICES { A, B; }
+	EDGES { B -- A WEIGHT 000000000000000000009; }
+}
+# expect: ok

@@ -1,0 +1,23 @@
+Graph G @1:1
+├── Vertices (4)
+│   ├── Vertex A @2:16
+│   ├── Vertex B @2:19
+│   ├── Vertex C @2:22
+│   └── Vertex D @2:25
+└── Edges (4)
+    ├── Edge @5:9
+    │   ├── src: A
+    │   ├── dst: B
+    │   └── weight: 3
+    ├── Edge @6:9
+    │   ├── src: A
+    │   ├── dst: C
+    │   └── weight: 2
+    ├── Edge @7:9
+    │   ├── src: B
+    │   ├── dst: D
+    │   └── weight: 5
+    └── Edge @8:9
+        ├── src: C
+        ├── dst: D
+        └── weight: (omitted)

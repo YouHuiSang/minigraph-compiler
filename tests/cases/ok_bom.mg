@@ -1,0 +1,1 @@
+﻿GRAPH G { VERTICES { A; } EDGES { } }
